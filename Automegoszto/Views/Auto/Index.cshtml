@@ -1,0 +1,53 @@
+﻿@model IEnumerable<Automegoszto.Models.Auto>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<form asp-action="Index" method="get">
+    <p>
+    Szűrők:
+    <input type="text" name="rendszam" value="@ViewData["AktualisRendszamSzuro"]" placeholder="Rendszám"/>
+    <input type="text" name="meghajtas" value="@ViewData["AktualisMeghajtasSzuro"]" placeholder="Meghajtás"/>
+    <input type="submit" value="Keresés" class="btn btn-primary" />
+    </p>
+</form>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Rendszam)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Meghajtas)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Uj)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Rendszam)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Meghajtas)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Uj)
+            </td>
+            <td>
+                    <partial name="_CrudLinks" model="@item.ID" />
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
